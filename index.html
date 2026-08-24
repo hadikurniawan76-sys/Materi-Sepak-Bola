@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PJOK Kelas 10 — Sepak Bola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch-dark:#0F3D2E;
+    --pitch:#1B5E3F;
+    --pitch-light:#2D7A52;
+    --chalk:#F7F5EC;
+    --chalk-line:#E7E2D2;
+    --ink:#0F2A20;
+    --amber:#F2A93B;
+    --amber-dark:#C9820F;
+    --red-card:#C0392B;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--chalk);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3, .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 90px),
+      linear-gradient(160deg, var(--pitch-dark), var(--pitch) 55%, var(--pitch-light));
+    color:var(--white);
+    padding:64px 24px 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 85% 20%, rgba(255,255,255,0.08), transparent 40%);
+  }
+  .hero-inner{max-width:960px; margin:0 auto; position:relative; z-index:2;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:6px 14px; border-radius:999px;
+    font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:8px; height:8px; border-radius:50%; background:var(--amber);}
+  .hero h1{font-size:clamp(40px, 7vw, 76px); line-height:0.98; margin-bottom:16px;}
+  .hero h1 span{color:var(--amber);}
+  .hero p.lead{max-width:560px; font-size:17px; color:rgba(255,255,255,0.85); margin-bottom:28px;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:12px;}
+  .chip{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:8px 16px; border-radius:10px; font-size:13px;
+  }
+  .kickoff-badge{
+    position:absolute; right:24px; top:64px;
+    width:150px; height:150px;
+    border:2px dashed rgba(255,255,255,0.35);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-size:13px; color:rgba(255,255,255,0.7);
+  }
+  @media (max-width:800px){ .kickoff-badge{display:none;} }
+
+  /* field stripe divider */
+  .field-divider{
+    height:14px;
+    background:repeating-linear-gradient(90deg, var(--pitch-light) 0 40px, var(--pitch) 40px 80px);
+  }
+
+  /* ===== CONTAINER ===== */
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+  section.block{padding:56px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:28px;}
+  .section-head .num{
+    font-family:'Anton', sans-serif;
+    font-size:15px; color:var(--white); background:var(--pitch);
+    padding:4px 10px; border-radius:6px;
+  }
+  .section-head h2{font-size:clamp(26px,4vw,36px); color:var(--pitch-dark);}
+  .section-head .rule{flex:1; height:1px; background:var(--chalk-line);}
+
+  p.body-text{color:#3A4A42; margin-bottom:14px; max-width:70ch;}
+
+  /* Card grid for teknik dasar */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:8px;}
+  .tech-card{
+    background:var(--white);
+    border:1px solid var(--chalk-line);
+    border-radius:14px;
+    padding:22px;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .tech-card:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(15,61,46,0.12);}
+  .tech-card .tag{
+    display:inline-block; font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--amber-dark); background:#FCEED9; padding:3px 10px; border-radius:999px; margin-bottom:10px;
+  }
+  .tech-card h3{font-size:18px; color:var(--pitch-dark); margin-bottom:8px; text-transform:none; font-family:'Work Sans'; font-weight:700;}
+  .tech-card p{font-size:14px; color:#516158;}
+
+  /* Formation diagram (signature element) */
+  .tactics{
+    background:linear-gradient(180deg, var(--pitch-dark), var(--pitch));
+    border-radius:20px;
+    padding:28px;
+    color:var(--white);
+    margin-top:10px;
+  }
+  .tactics-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;}
+  .tactics-head h3{font-family:'Anton'; font-size:20px; letter-spacing:1px;}
+  .formation-select{display:flex; gap:8px; flex-wrap:wrap;}
+  .formation-select button{
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25);
+    color:var(--white); padding:6px 14px; border-radius:8px; cursor:pointer; font-size:13px;
+    font-family:'Work Sans'; font-weight:600;
+  }
+  .formation-select button.active{background:var(--amber); color:var(--pitch-dark); border-color:var(--amber);}
+  .pitch-svg{width:100%; height:auto; display:block;}
+  .pitch-caption{font-size:13px; color:rgba(255,255,255,0.65); margin-top:12px; text-align:center;}
+
+  /* Rules list */
+  .rules-list{list-style:none; margin-top:8px;}
+  .rules-list li{
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--chalk-line);
+  }
+  .rules-list li:last-child{border-bottom:none;}
+  .rules-list .rnum{
+    font-family:'Anton'; color:var(--amber-dark); font-size:20px; min-width:34px;
+  }
+  .rules-list strong{color:var(--pitch-dark); display:block; margin-bottom:2px;}
+  .rules-list span.desc{font-size:14px; color:#516158;}
+
+  /* ===== QUIZ ===== */
+  .quiz-section{
+    background:var(--pitch-dark);
+    padding:64px 0 80px;
+    color:var(--white);
+    position:relative;
+  }
+  .quiz-section .wrap{position:relative; z-index:2;}
+  .quiz-header{text-align:center; margin-bottom:34px;}
+  .quiz-header .eyebrow{background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2);}
+  .quiz-header h2{font-size:clamp(28px,5vw,42px); margin:14px 0 8px;}
+  .quiz-header p{color:rgba(255,255,255,0.7); font-size:15px;}
+
+  .scoreboard{
+    display:flex; justify-content:center; gap:28px; margin:22px 0 32px; flex-wrap:wrap;
+  }
+  .score-box{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:12px; padding:14px 24px; text-align:center; min-width:110px;
+  }
+  .score-box .val{font-family:'Anton'; font-size:28px; color:var(--amber);}
+  .score-box .lbl{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.6);}
+
+  .quiz-card{
+    background:var(--white); color:var(--ink);
+    border-radius:16px; padding:30px;
+    max-width:680px; margin:0 auto;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  }
+  .q-progress{
+    display:flex; align-items:center; gap:10px; margin-bottom:6px;
+  }
+  .q-progress-bar{flex:1; height:6px; background:var(--chalk-line); border-radius:99px; overflow:hidden;}
+  .q-progress-fill{height:100%; background:var(--amber); width:0%; transition:width .3s ease;}
+  .q-progress-text{font-size:12px; color:#7a8a80; font-weight:600; white-space:nowrap;}
+
+  .difficulty-badge{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+    padding:4px 10px; border-radius:999px; margin:14px 0 12px;
+  }
+  .diff-mudah{background:#DFF3E3; color:#1E7B3E;}
+  .diff-sedang{background:#FCEED9; color:var(--amber-dark);}
+  .diff-sulit{background:#FBE0DD; color:var(--red-card);}
+
+  .q-text{font-size:19px; font-weight:700; color:var(--pitch-dark); margin-bottom:20px; line-height:1.4;}
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .option{
+    text-align:left;
+    background:var(--chalk);
+    border:1.5px solid var(--chalk-line);
+    padding:13px 16px; border-radius:10px;
+    font-size:15px; cursor:pointer; font-family:'Work Sans'; color:var(--ink);
+    transition:all .15s ease;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .option:hover{border-color:var(--pitch-light);}
+  .option .letter{
+    font-weight:800; color:var(--pitch); min-width:20px;
+  }
+  .option.correct{background:#DFF3E3; border-color:#2E9E52;}
+  .option.wrong{background:#FBE0DD; border-color:var(--red-card);}
+  .option.disabled{cursor:default; opacity:0.75;}
+  .option.disabled:hover{border-color:var(--chalk-line);}
+  .option.correct:hover, .option.wrong:hover{border-color:inherit;}
+
+  .feedback{
+    margin-top:16px; padding:14px 16px; border-radius:10px; font-size:14px; display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:#DFF3E3; color:#1E7B3E;}
+  .feedback.no{background:#FBE0DD; color:var(--red-card);}
+
+  .quiz-nav{display:flex; justify-content:flex-end; margin-top:22px;}
+  .btn-next{
+    background:var(--pitch-dark); color:var(--white); border:none;
+    padding:11px 26px; border-radius:10px; font-weight:700; font-size:14px;
+    cursor:pointer; opacity:0.4; pointer-events:none; transition:opacity .2s ease;
+  }
+  .btn-next.enabled{opacity:1; pointer-events:auto;}
+  .btn-next:hover.enabled{background:var(--pitch);}
+
+  /* result */
+  .result-card{text-align:center;}
+  .result-emoji{font-size:52px; margin-bottom:8px;}
+  .result-score{font-family:'Anton'; font-size:56px; color:var(--pitch-dark); line-height:1;}
+  .result-sub{color:#516158; margin:8px 0 22px; font-size:15px;}
+  .btn-restart{
+    background:var(--amber); color:var(--pitch-dark); border:none;
+    padding:12px 30px; border-radius:10px; font-weight:800; cursor:pointer; font-size:14px;
+  }
+
+  footer{
+    text-align:center; padding:28px 24px; font-size:13px; color:#7a8a80;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="kickoff-badge">KICK OFF<br>MATERI<br>BAB SEPAK BOLA</div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> PJOK · Kelas 10 SMA</div>
+    <h1>Sepak <span>Bola</span></h1>
+    <p class="lead">Materi permainan bola besar: sejarah, teknik dasar, peraturan, dan strategi formasi tim — dilengkapi kuis interaktif 10 soal untuk menguji pemahamanmu.</p>
+    <div class="hero-meta">
+      <div class="chip">⏱ Estimasi belajar 30 menit</div>
+      <div class="chip">📘 5 sub-materi</div>
+      <div class="chip">📝 10 soal kuis</div>
+    </div>
+  </div>
+</div>
+<div class="field-divider"></div>
+
+<div class="wrap">
+
+  <!-- ============ 1. SEJARAH & PENGERTIAN ============ -->
+  <section class="block">
+    <div class="section-head">
+      <div class="num">01</div>
+      <h2>Sejarah &amp; Pengertian</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="body-text">Sepak bola adalah permainan bola besar yang dimainkan oleh dua tim, masing-masing beranggotakan 11 pemain termasuk penjaga gawang. Tujuan permainan ini adalah memasukkan bola ke gawang lawan sebanyak-banyaknya dan mempertahankan gawang sendiri agar tidak kemasukan, dengan cara menendang dan mengontrol bola menggunakan seluruh anggota tubuh kecuali tangan (kecuali penjaga gawang di area penaltinya).</p>
+    <p class="body-text">Induk organisasi sepak bola dunia adalah <strong>FIFA</strong> (Fédération Internationale de Football Association), sedangkan di Indonesia dinaungi oleh <strong>PSSI</strong> (Persatuan Sepakbola Seluruh Indonesia) yang berdiri pada 19 April 1930. Sepak bola dimainkan di lapangan berbentuk persegi panjang dengan durasi pertandingan resmi 2 x 45 menit.</p>
+  </section>
+
+  <!-- ============ 2. TEKNIK DASAR ============ -->
+  <section class="block">
+    <div class="section-head">
+      <div class="num">02</div>
+      <h2>Teknik Dasar</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="body-text">Penguasaan teknik dasar menjadi fondasi utama untuk bermain sepak bola dengan baik. Berikut lima teknik dasar yang wajib dikuasai:</p>
+    <div class="grid">
+      <div class="tech-card">
+        <span class="tag">Passing</span>
+        <h3>Mengumpan</h3>
+        <p>Mengoper bola ke rekan setim menggunakan kaki bagian dalam, luar, atau punggung kaki agar bola terarah dan akurat.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tag">Dribbling</span>
+        <h3>Menggiring Bola</h3>
+        <p>Membawa bola dengan kaki sambil berlari untuk melewati lawan, menjaga bola tetap dekat dengan kaki.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tag">Shooting</span>
+        <h3>Menendang ke Gawang</h3>
+        <p>Menendang bola dengan keras dan terarah ke gawang lawan menggunakan kura-kura kaki untuk power maksimal.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tag">Controlling</span>
+        <h3>Mengontrol Bola</h3>
+        <p>Menghentikan atau mengendalikan bola yang datang menggunakan kaki, dada, atau paha agar mudah dikuasai.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tag">Heading</span>
+        <h3>Menyundul Bola</h3>
+        <p>Mengoper atau mencetak gol menggunakan bagian dahi/kening saat bola berada di udara.</p>
+      </div>
+      <div class="tech-card">
+        <span class="tag">Goalkeeping</span>
+        <h3>Menjaga Gawang</h3>
+        <p>Teknik khusus kiper: menangkap, menepis, dan meninju bola untuk mencegah gol dari lawan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FORMASI / TAKTIK (signature) ============ -->
+  <section class="block">
+    <div class="section-head">
+      <div class="num">03</div>
+      <h2>Formasi &amp; Strategi</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="body-text">Formasi adalah susunan posisi pemain di lapangan yang disusun pelatih sesuai strategi tim. Klik tombol di bawah papan taktik untuk melihat perbandingan tiga formasi populer.</p>
+
+    <div class="tactics">
+      <div class="tactics-head">
+        <h3 id="formation-title">Formasi 4-4-2</h3>
+        <div class="formation-select">
+          <button class="active" onclick="showFormation('442', this)">4-4-2</button>
+          <button onclick="showFormation('433', this)">4-3-3</button>
+          <button onclick="showFormation('352', this)">3-5-2</button>
+        </div>
+      </div>
+      <svg class="pitch-svg" viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="600" height="380" rx="12" fill="none"/>
+        <rect x="10" y="10" width="580" height="360" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <line x1="300" y1="10" x2="300" y2="370" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <circle cx="300" cy="190" r="45" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <rect x="10" y="120" width="70" height="140" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <rect x="520" y="120" width="70" height="140" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        <g id="formation-dots"></g>
+      </svg>
+      <p class="pitch-caption" id="formation-desc">Formasi seimbang dengan 4 bek, 4 gelandang, dan 2 penyerang — cocok untuk pertahanan solid sekaligus serangan lewat sayap.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. PERATURAN ============ -->
+  <section class="block">
+    <div class="section-head">
+      <div class="num">04</div>
+      <h2>Peraturan Dasar</h2>
+      <div class="rule"></div>
+    </div>
+    <ul class="rules-list">
+      <li>
+        <div class="rnum">01</div>
+        <div><strong>Offside</strong><span class="desc">Pemain dinyatakan offside jika berada lebih dekat ke garis gawang lawan daripada bola dan pemain bertahan kedua terakhir saat bola diumpan kepadanya.</span></div>
+      </li>
+      <li>
+        <div class="rnum">02</div>
+        <div><strong>Kartu Kuning &amp; Merah</strong><span class="desc">Kartu kuning diberikan sebagai peringatan atas pelanggaran; dua kartu kuning berarti kartu merah dan pemain dikeluarkan dari lapangan.</span></div>
+      </li>
+      <li>
+        <div class="rnum">03</div>
+        <div><strong>Tendangan Bebas &amp; Penalti</strong><span class="desc">Tendangan bebas diberikan atas pelanggaran di luar kotak penalti, sedangkan penalti diberikan jika pelanggaran terjadi di dalam kotak penalti tim bertahan.</span></div>
+      </li>
+      <li>
+        <div class="rnum">04</div>
+        <div><strong>Lemparan ke Dalam (Throw-in)</strong><span class="desc">Dilakukan saat bola keluar melewati garis samping lapangan, dengan kedua tangan dari atas kepala dan kedua kaki menyentuh tanah.</span></div>
+      </li>
+      <li>
+        <div class="rnum">05</div>
+        <div><strong>Durasi Pertandingan</strong><span class="desc">Pertandingan resmi berlangsung 2 x 45 menit dengan jeda istirahat 15 menit, ditambah waktu tambahan bila diperlukan.</span></div>
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div class="quiz-section">
+  <div class="wrap">
+    <div class="quiz-header">
+      <div class="eyebrow"><span class="dot"></span> Uji Pemahaman</div>
+      <h2>Kuis Sepak Bola</h2>
+      <p>10 soal dengan tingkat kesulitan Mudah, Sedang, dan Sulit</p>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-box"><div class="val" id="sb-benar">0</div><div class="lbl">Benar</div></div>
+      <div class="score-box"><div class="val" id="sb-salah">0</div><div class="lbl">Salah</div></div>
+      <div class="score-box"><div class="val" id="sb-nomor">1/10</div><div class="lbl">Soal</div></div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<footer>Materi PJOK · Bab Sepak Bola · Kelas 10 SMA</footer>
+
+<script>
+// ===================== FORMATION DATA =====================
+const formations = {
+  '442': {
+    title: 'Formasi 4-4-2',
+    desc: 'Formasi seimbang dengan 4 bek, 4 gelandang, dan 2 penyerang — cocok untuk pertahanan solid sekaligus serangan lewat sayap.',
+    dots: [
+      [40,190],
+      [110,80],[110,150],[110,230],[110,300],
+      [220,80],[220,150],[220,230],[220,300],
+      [280,130],[280,250]
+    ]
+  },
+  '433': {
+    title: 'Formasi 4-3-3',
+    desc: 'Mengandalkan 3 penyerang untuk tekanan tinggi di lini depan, ditopang 4 bek dan 3 gelandang di tengah.',
+    dots: [
+      [40,190],
+      [110,80],[110,150],[110,230],[110,300],
+      [210,120],[210,190],[210,260],
+      [285,80],[285,190],[285,300]
+    ]
+  },
+  '352': {
+    title: 'Formasi 3-5-2',
+    desc: 'Mengutamakan penguasaan lini tengah dengan 5 gelandang, ditopang 3 bek tengah dan 2 penyerang.',
+    dots: [
+      [40,190],
+      [110,110],[110,190],[110,270],
+      [200,60],[200,150],[200,190],[200,230],[200,320],
+      [280,150],[280,230]
+    ]
+  }
+};
+
+function showFormation(key, btn){
+  document.querySelectorAll('.formation-select button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = formations[key];
+  document.getElementById('formation-title').textContent = f.title;
+  document.getElementById('formation-desc').textContent = f.desc;
+  const g = document.getElementById('formation-dots');
+  g.innerHTML = '';
+  f.dots.forEach((pos, i) => {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    circle.setAttribute("cx", pos[0]);
+    circle.setAttribute("cy", pos[1]);
+    circle.setAttribute("r", i===0 ? 11 : 10);
+    circle.setAttribute("fill", i===0 ? "#F2A93B" : "#ffffff");
+    circle.setAttribute("stroke", "#0F3D2E");
+    circle.setAttribute("stroke-width", "2");
+    g.appendChild(circle);
+  });
+}
+showFormation('442', document.querySelector('.formation-select button'));
+
+// ===================== QUIZ DATA =====================
+const quizData = [
+  {
+    difficulty: 'mudah',
+    question: 'Berapa jumlah pemain inti dalam satu tim sepak bola (termasuk penjaga gawang)?',
+    options: ['9 pemain', '10 pemain', '11 pemain', '12 pemain'],
+    correct: 2,
+    explanation: 'Satu tim sepak bola terdiri atas 11 pemain, termasuk 1 penjaga gawang.'
+  },
+  {
+    difficulty: 'mudah',
+    question: 'Apa nama induk organisasi sepak bola Indonesia?',
+    options: ['PSSI', 'PBSI', 'PERBASI', 'PBVSI'],
+    correct: 0,
+    explanation: 'PSSI (Persatuan Sepakbola Seluruh Indonesia) adalah induk organisasi sepak bola nasional.'
+  },
+  {
+    difficulty: 'mudah',
+    question: 'Teknik menghentikan atau mengendalikan bola yang datang disebut...',
+    options: ['Dribbling', 'Controlling', 'Heading', 'Shooting'],
+    correct: 1,
+    explanation: 'Controlling adalah teknik mengontrol/menghentikan bola agar mudah dikuasai.'
+  },
+  {
+    difficulty: 'sedang',
+    question: 'Berapa lama durasi normal satu pertandingan sepak bola resmi?',
+    options: ['2 x 30 menit', '2 x 45 menit', '2 x 40 menit', '4 x 15 menit'],
+    correct: 1,
+    explanation: 'Pertandingan resmi berlangsung 2 x 45 menit dengan jeda istirahat 15 menit.'
+  },
+  {
+    difficulty: 'sedang',
+    question: 'Bagian kaki manakah yang paling tepat digunakan untuk melakukan passing pendek yang akurat?',
+    options: ['Ujung jari kaki', 'Kaki bagian dalam', 'Tumit', 'Punggung kaki'],
+    correct: 1,
+    explanation: 'Kaki bagian dalam memberikan permukaan yang luas dan datar sehingga umpan pendek lebih akurat.'
+  },
+  {
+    difficulty: 'sedang',
+    question: 'Pelanggaran yang terjadi di dalam kotak penalti tim bertahan akan dihukum dengan...',
+    options: ['Tendangan sudut', 'Lemparan ke dalam', 'Tendangan penalti', 'Tendangan gawang'],
+    correct: 2,
+    explanation: 'Pelanggaran di dalam kotak penalti tim bertahan dihukum dengan tendangan penalti untuk tim lawan.'
+  },
+  {
+    difficulty: 'sedang',
+    question: 'Dalam formasi 4-3-3, angka "3" pada akhir formasi menunjukkan jumlah pemain di posisi...',
+    options: ['Bek', 'Gelandang', 'Penyerang', 'Penjaga gawang'],
+    correct: 2,
+    explanation: 'Formasi 4-3-3 berarti 4 bek, 3 gelandang, dan 3 penyerang di lini depan.'
+  },
+  {
+    difficulty: 'sulit',
+    question: 'Seorang pemain dinyatakan offside apabila...',
+    options: [
+      'Berada di area lawan tanpa bola',
+      'Lebih dekat ke garis gawang lawan daripada bola dan pemain bertahan kedua terakhir saat bola diumpan',
+      'Menerima bola dari lemparan ke dalam',
+      'Berada di setengah lapangan sendiri'
+    ],
+    correct: 1,
+    explanation: 'Offside terjadi jika pemain berada lebih dekat ke garis gawang lawan daripada bola dan pemain bertahan kedua terakhir saat bola diumpan kepadanya.'
+  },
+  {
+    difficulty: 'sulit',
+    question: 'Manakah pernyataan yang PALING tepat mengenai perbedaan formasi 4-4-2 dan 3-5-2?',
+    options: [
+      '4-4-2 lebih fokus pada penguasaan lini tengah, 3-5-2 lebih fokus pada pertahanan sayap',
+      '3-5-2 menambah kekuatan lini tengah dengan 5 gelandang namun mengorbankan jumlah bek murni',
+      'Keduanya memiliki jumlah pemain di setiap lini yang sama persis',
+      '4-4-2 tidak memiliki gelandang sama sekali'
+    ],
+    correct: 1,
+    explanation: 'Formasi 3-5-2 mengandalkan 5 gelandang untuk mendominasi lini tengah, namun hanya memiliki 3 bek murni dibanding 4-4-2.'
+  },
+  {
+    difficulty: 'sulit',
+    question: 'Seorang pemain sudah menerima kartu kuning pada babak pertama, lalu menerima kartu kuning kedua di babak kedua akibat pelanggaran keras. Apa konsekuensinya?',
+    options: [
+      'Pemain hanya diberi peringatan tambahan',
+      'Pemain diganti pemain lain tanpa sanksi',
+      'Pemain menerima kartu merah dan dikeluarkan dari lapangan',
+      'Tim dikurangi 2 pemain sekaligus'
+    ],
+    correct: 2,
+    explanation: 'Dua kartu kuning dalam satu pertandingan otomatis berubah menjadi kartu merah, dan pemain tersebut dikeluarkan dari lapangan.'
+  }
+];
+
+// ===================== QUIZ LOGIC =====================
+let currentQ = 0;
+let benar = 0, salah = 0;
+let answered = false;
+
+const diffLabel = { mudah: 'Mudah', sedang: 'Sedang', sulit: 'Sulit' };
+const diffClass = { mudah: 'diff-mudah', sedang: 'diff-sedang', sulit: 'diff-sulit' };
+
+function renderQuestion(){
+  answered = false;
+  const q = quizData[currentQ];
+  const card = document.getElementById('quiz-card');
+
+  let optionsHtml = q.options.map((opt, i) => `
+    <button class="option" data-idx="${i}" onclick="selectOption(${i})">
+      <span class="letter">${String.fromCharCode(65+i)}.</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="q-progress">
+      <div class="q-progress-bar"><div class="q-progress-fill" style="width:${(currentQ/quizData.length)*100}%"></div></div>
+      <div class="q-progress-text">Soal ${currentQ+1} / ${quizData.length}</div>
+    </div>
+    <span class="difficulty-badge ${diffClass[q.difficulty]}">${diffLabel[q.difficulty]}</span>
+    <div class="q-text">${q.question}</div>
+    <div class="options">${optionsHtml}</div>
+    <div class="feedback" id="feedback"></div>
+    <div class="quiz-nav">
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">${currentQ === quizData.length-1 ? 'Lihat Hasil' : 'Soal Berikutnya'}</button>
+    </div>
+  `;
+  updateScoreboard();
+}
+
+function selectOption(idx){
+  if(answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((el, i) => {
+    el.classList.add('disabled');
+    if(i === q.correct) el.classList.add('correct');
+    else if(i === idx) el.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.classList.add('show');
+  if(idx === q.correct){
+    benar++;
+    fb.classList.add('ok');
+    fb.textContent = '✅ Benar! ' + q.explanation;
+  } else {
+    salah++;
+    fb.classList.add('no');
+    fb.textContent = '❌ Kurang tepat. ' + q.explanation;
+  }
+  document.getElementById('btn-next').classList.add('enabled');
+  updateScoreboard();
+}
+
+function updateScoreboard(){
+  document.getElementById('sb-benar').textContent = benar;
+  document.getElementById('sb-salah').textContent = salah;
+  document.getElementById('sb-nomor').textContent = Math.min(currentQ+1, quizData.length) + '/' + quizData.length;
+}
+
+function nextQuestion(){
+  if(!answered) return;
+  currentQ++;
+  if(currentQ < quizData.length){
+    renderQuestion();
+  } else {
+    renderResult();
+  }
+}
+
+function renderResult(){
+  const card = document.getElementById('quiz-card');
+  const total = quizData.length;
+  const persen = Math.round((benar/total)*100);
+  let emoji = '🥅', pesan = '';
+  if(persen >= 80){ emoji='🏆'; pesan = 'Luar biasa! Kamu benar-benar memahami materi sepak bola.'; }
+  else if(persen >= 60){ emoji='⚽'; pesan = 'Bagus! Pemahamanmu sudah cukup baik, terus berlatih ya.'; }
+  else { emoji='🔁'; pesan = 'Jangan menyerah! Baca kembali materi di atas lalu coba lagi.'; }
+
+  card.innerHTML = `
+    <div class="result-card">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-score">${benar}/${total}</div>
+      <div class="result-sub">${pesan}</div>
+      <button class="btn-restart" onclick="restartQuiz()">Ulangi Kuis</button>
+    </div>
+  `;
+  document.getElementById('q-progress-fill');
+}
+
+function restartQuiz(){
+  currentQ = 0; benar = 0; salah = 0; answered = false;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
